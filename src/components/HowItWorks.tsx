@@ -48,6 +48,7 @@ const steps: {
             href={eventData.eurekaUrl}
             external={true}
             variant="primary"
+            className="w-full sm:w-auto font-semibold text-center justify-center"
           >
             Step 1: Open Eureka Registration Portal →
           </Button>
@@ -101,6 +102,7 @@ const steps: {
               href={eventData.startupSubmissionUrl}
               external={true}
               variant="dark"
+              className="w-full sm:w-auto font-semibold text-center justify-center"
             >
               Step 3: Submit Startup Form with Eureka ID →
             </Button>
@@ -146,40 +148,43 @@ const steps: {
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-surface border-b border-hairline px-6 py-16 md:px-12 md:py-24 lg:px-20 text-ink">
-      <div className="mx-auto max-w-3xl mb-12 text-center md:text-left">
+    <section id="how-it-works" className="bg-surface border-b border-hairline px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-20 text-ink">
+      <div className="mx-auto max-w-3xl mb-8 sm:mb-12 text-center md:text-left">
         <span className="rounded-full bg-tint-lavender px-3 py-1 text-xs font-bold text-primary">
           Beginner Guide
         </span>
-        <h2 className="mt-3 font-sans text-3xl font-semibold tracking-tight text-ink md:text-5xl">
+        <h2 className="mt-3 font-sans text-2.5xl sm:text-3xl font-semibold tracking-tight text-ink md:text-5xl">
           How to Register (Step-by-Step)
         </h2>
-        <p className="mt-2 text-base text-slate font-normal">
+        <p className="mt-2 text-sm sm:text-base text-slate font-normal">
           Follow these 4 simple steps to complete your registration and qualify for pitching day.
         </p>
       </div>
 
-      <div className="space-y-6 mx-auto max-w-3xl">
+      <div className="space-y-4 sm:space-y-6 mx-auto max-w-3xl">
         {steps.map((step) => (
           <article
             key={step.number}
             id={step.id}
-            className={`grid gap-6 rounded-lg border border-hairline ${step.cardBg} p-6 md:grid-cols-[4.5rem_1fr] md:gap-8 md:p-8 shadow-xs`}
+            className={`grid gap-4 sm:gap-6 rounded-xl border border-hairline ${step.cardBg} p-4 sm:p-6 md:grid-cols-[4.5rem_1fr] md:gap-8 md:p-8 shadow-xs`}
           >
-            <div className="flex items-start">
-              <span className="font-sans text-4xl font-extrabold text-ink/20">
+            <div className="flex items-center md:items-start justify-between md:justify-start">
+              <span className="font-sans text-3xl sm:text-4xl font-extrabold text-ink/20">
                 {step.number}
+              </span>
+              <span className={`inline-block md:hidden rounded px-2.5 py-0.5 text-xs font-semibold ${step.tagColor}`}>
+                {step.subtitle}
               </span>
             </div>
 
             <div>
-              <span className={`inline-block rounded px-2.5 py-0.5 text-xs font-semibold ${step.tagColor}`}>
+              <span className={`hidden md:inline-block rounded px-2.5 py-0.5 text-xs font-semibold ${step.tagColor}`}>
                 {step.subtitle}
               </span>
-              <h3 className="mt-2 text-xl font-semibold text-ink md:text-2xl">
+              <h3 className="mt-1 md:mt-2 text-lg font-semibold text-ink sm:text-xl md:text-2xl">
                 {step.title}
               </h3>
-              <div className="mt-4">
+              <div className="mt-3 sm:mt-4">
                 {step.content}
               </div>
             </div>
@@ -189,6 +194,7 @@ export function HowItWorks() {
     </section>
   )
 }
+
 
 
 

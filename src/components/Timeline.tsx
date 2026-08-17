@@ -59,15 +59,15 @@ const milestones = [
 
 export function Timeline() {
   return (
-    <section id="timeline" className="bg-canvas border-b border-hairline px-6 py-16 md:px-12 md:py-24 lg:px-20 text-ink">
-      <div className="mx-auto max-w-3xl mb-12 text-center md:text-left">
+    <section id="timeline" className="bg-canvas border-b border-hairline px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-20 text-ink">
+      <div className="mx-auto max-w-3xl mb-8 sm:mb-12 text-center md:text-left">
         <span className="rounded-full bg-tint-mint px-3 py-1 text-xs font-bold text-[#1aae39]">
           Event Schedule
         </span>
-        <h2 className="mt-3 font-sans text-3xl font-semibold tracking-tight text-ink md:text-5xl">
+        <h2 className="mt-3 font-sans text-2.5xl sm:text-3xl font-semibold tracking-tight text-ink md:text-5xl">
           Competition Timeline
         </h2>
-        <p className="mt-2 text-base text-slate font-normal">
+        <p className="mt-2 text-sm sm:text-base text-slate font-normal">
           Key dates for registration, internal form submission, and live campus pitching.
         </p>
       </div>
@@ -86,24 +86,24 @@ export function Timeline() {
           </svg>
         </div>
 
-        <div className="space-y-8 relative z-10">
+        <div className="space-y-6 sm:space-y-8 relative z-10">
           {milestones.map((item, i) => (
-            <div key={i} className="flex flex-col md:flex-row items-start gap-6">
+            <div key={i} className="flex flex-col md:flex-row items-start gap-4 sm:gap-6">
               {/* Milestone Icon Node */}
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-hairline bg-canvas shadow-card font-mono text-sm font-bold text-primary">
+              <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-lg border border-hairline bg-canvas shadow-card font-mono text-xs sm:text-sm font-bold text-primary">
                 {String(i + 1).padStart(2, '0')}
               </div>
 
               {/* Milestone Content Card */}
-              <div className={`flex-1 rounded-lg border border-hairline p-6 bg-canvas shadow-card transition-all ${
+              <div className={`w-full flex-1 rounded-xl border border-hairline p-4 sm:p-6 bg-canvas shadow-card transition-all ${
                 item.active ? 'border-primary/50 ring-2 ring-primary/10' : ''
               }`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-bold text-steel">
                       {item.phase}
                     </span>
-                    <span className={`rounded px-2.5 py-0.5 text-xs font-mono font-bold uppercase ${item.statusTag}`}>
+                    <span className={`rounded px-2.5 py-0.5 text-[0.65rem] sm:text-xs font-mono font-bold uppercase ${item.statusTag}`}>
                       {item.status}
                     </span>
                   </div>
@@ -112,11 +112,11 @@ export function Timeline() {
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-lg font-semibold text-ink md:text-xl">
+                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-semibold text-ink md:text-xl">
                   {item.title}
                 </h3>
                 
-                <p className="mt-1.5 text-xs text-slate leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-slate leading-relaxed">
                   {item.description}
                 </p>
 
@@ -129,6 +129,7 @@ export function Timeline() {
     </section>
   )
 }
+
 
 
 

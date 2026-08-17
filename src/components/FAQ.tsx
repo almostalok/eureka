@@ -44,34 +44,34 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-surface border-b border-hairline px-6 py-16 md:px-12 md:py-24 lg:px-20 text-ink">
-      <div className="mx-auto max-w-3xl mb-10 text-center md:text-left">
+    <section id="faq" className="bg-surface border-b border-hairline px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-20 text-ink">
+      <div className="mx-auto max-w-3xl mb-8 sm:mb-10 text-center md:text-left">
         <span className="rounded-full bg-tint-sky px-3 py-1 text-xs font-bold text-navy">
           Questions & Answers
         </span>
-        <h2 className="mt-3 font-sans text-3xl font-semibold tracking-tight text-ink md:text-5xl">
+        <h2 className="mt-3 font-sans text-2.5xl sm:text-3xl font-semibold tracking-tight text-ink md:text-5xl">
           Frequently Asked Questions
         </h2>
       </div>
 
-      <div className="mx-auto max-w-3xl divide-y divide-hairline border border-hairline rounded-lg bg-canvas p-6 shadow-xs">
+      <div className="mx-auto max-w-3xl divide-y divide-hairline border border-hairline rounded-xl bg-canvas p-4 sm:p-6 shadow-xs">
         {faqs.map((faq, i) => {
           const isOpen = openIndex === i
           return (
-            <div key={i} className="py-4 first:pt-0 last:pb-0">
+            <div key={i} className="py-3.5 sm:py-4 first:pt-0 last:pb-0">
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 text-left font-semibold text-ink hover:text-primary transition-colors"
+                className="flex w-full items-center justify-between gap-3 text-left font-semibold text-ink hover:text-primary transition-colors py-1"
                 aria-expanded={isOpen}
               >
-                <span className="text-base md:text-lg">{faq.question}</span>
-                <span className="font-mono text-base font-bold text-primary">
+                <span className="text-sm sm:text-base md:text-lg leading-snug">{faq.question}</span>
+                <span className="shrink-0 font-mono text-base font-bold text-primary">
                   {isOpen ? '—' : '+'}
                 </span>
               </button>
               {isOpen && (
-                <div className="mt-3 text-xs leading-relaxed text-slate font-sans">
+                <div className="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-slate font-sans border-t border-hairline-soft pt-2.5">
                   {faq.answer}
                 </div>
               )}
@@ -82,6 +82,7 @@ export function FAQ() {
     </section>
   )
 }
+
 
 
 
